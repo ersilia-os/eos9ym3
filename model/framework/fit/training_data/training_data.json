@@ -1,0 +1,44 @@
+{
+  "eos_id": "eos9ym3",
+  "slug": "mrlogp",
+  "task": "Annotation",
+  "subtask": "Property calculation or prediction",
+  "status": "pointers_only",
+  "caveat": "Two training steps: predicted logP for about 500,000 molecules, then 244 measured ones. The authors' repository has the same weights file under the names of both the first and the final model, so the last step may not be in these weights.",
+  "label_origin": "measured",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "endpoints": [
+    {
+      "name": "logp",
+      "status": "missing",
+      "reason_code": "not_yet_stored",
+      "reason": "The 244 molecules and their measured logP are in Table S5 of the paper's supplement, but were not collected.",
+      "dataset_url": "https://www.mdpi.com/article/10.3390/pr9112029/s1",
+      "evidence": "Supplementary Table S5: SMILES and measured logP. The shipped mrlogp_model.hdf5, the authors' mrlogp_model.hdf5 and their mrlogP_model_consensus.hdf5 are the same file (checked 2026-12-24)",
+      "confidence": "high"
+    }
+  ],
+  "libraries": [
+    {
+      "name": "emolecules-500k",
+      "status": "unreleased",
+      "dataset_role": "supervised-pretraining",
+      "dataset": "498,426 druglike molecules from eMolecules (May 2019), with the average logP of several prediction programs",
+      "n_compounds": 498426,
+      "label_type": "continuous",
+      "label_rule": "logP, average of predictions",
+      "label_origin": "predicted",
+      "reason_code": "not_released",
+      "reason": "The authors published fingerprints and descriptors of these molecules, but not their structures.",
+      "evidence": "Paper (10.3390/pr9112029), Methods; datasets/ds_descriptors_500K_DL in JustinYKC/MRlogP has no SMILES",
+      "confidence": "high"
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and coverage table)",
+    "collected": "October 2026",
+    "converted": "2026-12-23"
+  }
+}
